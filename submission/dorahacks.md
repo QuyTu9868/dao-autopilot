@@ -16,7 +16,7 @@ Write your DAO voting policy in plain words. Two AI sources check what each prop
 
 - App: https://dao-autopilot.vercel.app
 - Code: https://github.com/QuyTu9868/dao-autopilot
-- Demo video: PASTE_YOUTUBE_LINK
+- Demo video: https://www.youtube.com/watch?v=DWrZ9N08jNQ
 
 ## Description
 
