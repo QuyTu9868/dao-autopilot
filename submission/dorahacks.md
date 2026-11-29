@@ -1,36 +1,56 @@
-# DoraHacks submission
+# DoraHacks form: DAO Autopilot
 
-## Project name
+## Left column
 
+**Logo** (Upload Logo): `submission/logo-480.png`
+
+**Name**
+
+```
 DAO Autopilot
+```
 
-## Track
+**Brief description**
 
-Reactive Meets AI
-
-## Tagline
-
+```
 Write your DAO voting policy in plain words. Two AI sources check what each proposal really does, and Reactive casts your vote unless you veto it.
+```
 
-## Links
+**Tags**: AI, DAO, Governance, Reactive Network, Base
 
-- App: https://dao-autopilot.vercel.app
-- Code: https://github.com/QuyTu9868/dao-autopilot
-- Demo video: https://www.youtube.com/watch?v=DWrZ9N08jNQ
+**Introduce your team**
 
-## Description
+```
+Solo builder. I built the contracts, the AI service and the app.
+```
 
-### Problem
+**Links**
+
+- Website: https://dao-autopilot.vercel.app
+- GitHub Repo: https://github.com/QuyTu9868/dao-autopilot
+- Video: https://www.youtube.com/watch?v=DWrZ9N08jNQ
+
+**Contact Info**: fill in on the form (visible to organizers only).
+
+**Track**, if asked: Reactive Meets AI
+
+## Right column: Describe your Build
+
+Paste everything below the line.
+
+---
+
+## The problem
 
 DAOs post more proposals than token holders can read. Handing your votes to a delegate means giving up control, and a proposal's text can differ from what it executes on-chain.
 
-### Solution
+## How it works
 
 DAO Autopilot gives each holder a personal Voter contract with a policy written in plain language. For every new proposal, two AI sources decode the on-chain actions, compare them with the text and with your policy, and submit a verdict with a reason. A vote is cast only when both agree, and you can veto it first.
 
 A proposal that says "pay 5,000 tokens for an audit" while its action sends 50,000 is flagged as a mismatch and voted Against.
 
-### How Reactive is used
+## How Reactive is used
 
 The reactive contract on Reactive Lasna runs the whole loop between events:
 
@@ -40,7 +60,7 @@ The reactive contract on Reactive Lasna runs the whole loop between events:
 
 No keeper or bot decides when a vote is sent. Off-chain code is only used for the AI judgement.
 
-### Features
+## Key features
 
 - Policy in plain language, with a confidence threshold
 - On-chain action decoding and text/action mismatch detection
@@ -49,15 +69,22 @@ No keeper or bot decides when a vote is sent. Off-chain code is only used for th
 - Verdict, confidence and reason stored on-chain, voter history in the app
 - Two DAOs: a fast Demo DAO, and a Treasury DAO where passed proposals pay out through a timelock
 
-### Measured
+## Tech stack
+
+- Contracts: Solidity 0.8.29, Foundry, OpenZeppelin 5.4.0, reactive-lib-omni
+- Chains: Base Sepolia and Reactive Lasna
+- AI service: Node.js, ethers v6, Gemini API, hosted on Render
+- App: Vite, React, wagmi, RainbowKit, hosted on Vercel
+
+## Measured
 
 Median of 5 runs on 2026-11-16 (an earlier version of the contracts): proposal event to callback 2.6 s, verdict to vote 1.6 s, AI judgement 2.3 s.
 
-### Tests and security
+## Tests and security
 
-49 Foundry tests, 19 AI service tests, Slither with no High or Medium findings after fixes. Details: `submission/security.md`.
+49 Foundry tests, 19 AI service tests, Slither with no High or Medium findings after fixes. Details: [security notes](https://github.com/QuyTu9868/dao-autopilot/blob/main/submission/security.md).
 
-### Trust assumptions
+## Trust assumptions
 
 Both AI sources are run by this project, so they reduce model error, not operator trust. The owner keeps control through the threshold, the veto window and manual voting. Test networks only.
 
@@ -92,7 +119,7 @@ Reactive Lasna (5318007):
 
 ## Transaction evidence
 
-Text/action mismatch and veto run (more in `submission/evidence.md`):
+Text/action mismatch and veto run (more in [evidence](https://github.com/QuyTu9868/dao-autopilot/blob/main/submission/evidence.md)):
 
 | Step | Transaction |
 |---|---|
