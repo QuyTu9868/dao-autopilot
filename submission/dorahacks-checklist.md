@@ -22,3 +22,13 @@
   - Reactive Omni asked: contract addresses (required), full-loop tx hashes (required), latency, first time with Reactive, hardest part, how you heard
 - Looking for teammates
 - Agree to the terms, Submit for Review
+
+## Filling the form with browser automation (stop before Create and Submit)
+- Step 1: hackathon page, Submit Build, click the "Select a Build" box or "Create new Build"
+- Logo: upload to the hidden file input, do not click Upload Logo
+- GitHub and Video buttons insert a template link with the placeholder selected: type only `owner/repo` and the video id
+- Tags: the top row is single choice, extra dropdowns are optional
+- Team Info button opens the "Introduce your team" field
+- Description editor: send the Markdown as a synthetic `paste` event on `.main-markdown.edit-markdown`; headings, lists and tables render
+- Step 2 can be prepared in a second tab so the unsaved Build draft stays open
+- Leave to the owner: Contact Info, personal questions, agreement checkbox, Create, Submit for Review
