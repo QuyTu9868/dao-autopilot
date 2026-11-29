@@ -16,7 +16,8 @@ const need = (k) => {
   return v;
 };
 
-const provider = new ethers.JsonRpcProvider(env("BASE_SEPOLIA_RPC", "https://sepolia.base.org"));
+// staticNetwork: không gọi eth_chainId trước mỗi request, đỡ chạm giới hạn 25 request/giây của RPC công khai.
+const provider = new ethers.JsonRpcProvider(env("BASE_SEPOLIA_RPC", "https://sepolia.base.org"), 84532, { staticNetwork: true });
 const wallet = new ethers.Wallet(need(env("AI_KEY_VAR", "AI_SERVICE_PRIVATE_KEY")), provider);
 // Ví này vừa gửi phán quyết vừa cấp gas (nguồn 1), nên dùng NonceManager để hai việc không tranh nonce.
 const signer = new ethers.NonceManager(wallet);
@@ -135,7 +136,18 @@ async function handle(governorAddr, proposalId, eventBlock) {
 // Xử lý lần lượt từng đề xuất để tránh trùng nonce của ví nguồn AI này.
 let queue = Promise.resolve();
 function enqueue(governor, proposalId, eventBlock) {
-  queue = queue.then(() => handle(governor, proposalId, eventBlock)).catch((err) => log(`${short(proposalId)} lỗi: ${err.message}`));
+  // Lỗi cả đề xuất (thường là RPC quá tải) thì thử lại tối đa 3 lần, cách nhau 5 giây.
+  queue = queue.then(async () => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await handle(governor, proposalId, eventBlock);
+      } catch (err) {
+        log(`${short(proposalId)} lỗi (lần ${attempt}): ${err.shortMessage || err.message}`);
+        if (attempt >= 4) return;
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+    }
+  });
 }
 
 // CP16: cảnh báo khi quỹ lREACT của contract Reactive sắp cạn (nạp bằng scripts/reactive-funds.mjs --fund).
