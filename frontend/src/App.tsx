@@ -33,7 +33,7 @@ export default function App() {
   return (
     <>
       <header className="bar">
-        <a className="brand" href="/" aria-label="DAO Autopilot home">
+        <a className="brand" href="./" aria-label="DAO Autopilot home">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
             <path d="M4 22c0-9 6-16 15-16 7 0 11 4 11 10 0 7-6 12-13 12-6 0-13 0-13-6z" fill="#8ED462" />
             <circle cx="22" cy="14" r="4" fill="#FF705D" />
@@ -48,7 +48,7 @@ export default function App() {
 
       <p className="testnet">
         Testnet demo on Base Sepolia. No real funds, never asks for token approvals.{' '}
-        <a href="/safety.html">Every wallet request explained</a> <span aria-hidden="true">/</span>{' '}
+        <a href="safety.html">Every wallet request explained</a> <span aria-hidden="true">/</span>{' '}
         <a href="https://github.com/QuyTu9868/dao-autopilot" target="_blank" rel="noreferrer">
           Open source
         </a>
@@ -85,8 +85,8 @@ export default function App() {
           <a href="https://github.com/QuyTu9868/dao-autopilot" target="_blank" rel="noreferrer">
             Source code
           </a>{' '}
-          <span aria-hidden="true">/</span> <a href="/safety.html">Wallet safety</a> <span aria-hidden="true">/</span>{' '}
-          <a href="/.well-known/security.txt">security.txt</a>
+          <span aria-hidden="true">/</span> <a href="safety.html">Wallet safety</a> <span aria-hidden="true">/</span>{' '}
+          <a href=".well-known/security.txt">security.txt</a>
         </p>
       </footer>
     </>

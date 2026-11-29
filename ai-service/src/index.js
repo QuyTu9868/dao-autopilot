@@ -159,7 +159,7 @@ async function checkReactiveFunds() {
 
 // CP14: endpoint /health cho nền tảng cloud; /drip cấp gas cho ví mới. Chỉ mở khi có biến PORT (nguồn 1).
 const status = { agent: wallet.address, model, startedAt: new Date().toISOString(), lastScanBlock: 0, lastScanAt: null, lastReview: null };
-const ALLOWED_ORIGINS = env("ALLOWED_ORIGINS", "https://dao-autopilot.vercel.app,http://localhost:5173,http://localhost:4173").split(",");
+const ALLOWED_ORIGINS = env("ALLOWED_ORIGINS", "https://dao-autopilot.vercel.app,https://quytu9868.github.io,http://localhost:5173,http://localhost:4173").split(",");
 // Mọi tên miền con *.vercel.app của app cũng được gọi (CORS chỉ quyết định trình duyệt có đọc được phản hồi;
 // chống lạm dụng nằm ở điều kiện trên chain và hạn mức trong drip.js).
 const isAllowed = (origin) => !!origin && (ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin));
