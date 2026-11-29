@@ -24,7 +24,7 @@ export function useSetup(dao: Dao) {
 
   const hasGas = (eth.data?.value ?? 0n) >= MIN_GAS
   const done = [
-    rightChain && hasGas,
+    rightChain,
     (minted.data ?? 0n) > 0n,
     !!voter,
     !!voter && delegatee.data?.toLowerCase() === voter.toLowerCase(),

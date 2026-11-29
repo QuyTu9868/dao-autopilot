@@ -44,12 +44,11 @@ sequenceDiagram
 
 ## Try it in 3 minutes (for judges)
 
-You only need a browser wallet such as MetaMask. No test ETH needed.
+You need a browser wallet such as MetaMask with a little Base Sepolia ETH (about 0.001 covers the whole demo; any public faucet works).
 
-1. Open **https://dao-autopilot.vercel.app**, keep **Demo DAO** selected, press **Connect wallet**. Use a fresh wallet; if it is on another network, the app asks it to switch to Base Sepolia.
-2. Press **Request testnet ETH**: the project sends 0.002 Base Sepolia ETH to brand new wallets, enough for the whole demo (a public faucet link is there as a fallback).
-3. Follow the green route, one signature per step: **Mint 1,000 DAOT**, **Create my voter** (0.0005 ETH fee), **Delegate to my voter**, then **Use an example** policy and **Save policy**. Optionally set a veto window.
-4. Post the example **"Audit payment, text says 5,000 but sends 50,000"**. Voting opens after 1 minute; about a minute later both AI sources flag the mismatch and your voter votes Against. Post **"Audit payment, 5,000 DAOT"** to see a For verdict you can **veto**. Example transfers pay the proposer's own address and only run if the DAO executes them.
+1. Open **https://dao-autopilot.vercel.app**, keep **Demo DAO** selected, press **Connect wallet**. If it is on another network, the app asks it to switch to Base Sepolia.
+2. Follow the green route, one signature per step: **Mint 1,000 DAOT**, **Create my voter** (0.0005 ETH fee), **Delegate to my voter**, then **Use an example** policy and **Save policy**. Optionally set a veto window.
+3. Post the example **"Audit payment, text says 5,000 but sends 50,000"**. Voting opens after 1 minute; about a minute later both AI sources flag the mismatch and your voter votes Against. Post **"Audit payment, 5,000 DAOT"** to see a For verdict you can **veto**. Example transfers pay the proposer's own address and only run if the DAO executes them.
 
 If MetaMask warns that the site is flagged, that is a false positive on a new domain (a review was requested). The app never asks for token approvals; every wallet request is listed on the [safety page](https://dao-autopilot.vercel.app/safety.html).
 
