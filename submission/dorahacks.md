@@ -96,7 +96,7 @@ You need a browser wallet with about 0.001 Base Sepolia ETH.
 2. Mint DAOT, create your voter (0.0005 ETH), delegate, use the example policy and save.
 3. Post **"Audit payment, text says 5,000 but sends 50,000"**. After about two minutes your voter votes Against.
 
-MetaMask currently shows a security warning for this site. We believe it is a false positive. The app never asks for token approvals, and every wallet request is listed at https://dao-autopilot.vercel.app/safety.html. All contracts are verified, so you can check them before signing.
+MetaMask currently shows a security warning for this site. We believe it is a false positive. The app never asks for token approvals, and every wallet request is listed on the [safety page](https://dao-autopilot.vercel.app/safety.html). All contracts are verified, so you can check them before signing.
 
 ## Deployed contracts
 
