@@ -46,6 +46,14 @@ export default function App() {
         </div>
       </header>
 
+      <p className="testnet">
+        Testnet demo on Base Sepolia. No real funds, never asks for token approvals.{' '}
+        <a href="/safety.html">Every wallet request explained</a> <span aria-hidden="true">/</span>{' '}
+        <a href="https://github.com/QuyTu9868/dao-autopilot" target="_blank" rel="noreferrer">
+          Open source
+        </a>
+      </p>
+
       <main>
         <h1 className="sr">DAO Autopilot</h1>
         <p className="lede">
@@ -72,6 +80,13 @@ export default function App() {
       <footer>
         <p>
           Test network only, no real funds. Verdicts count only when both registered AI sources agree; that pair of addresses is the trust assumption, and you can always veto or vote manually. Votes and reasons are public on Base Sepolia.
+        </p>
+        <p>
+          <a href="https://github.com/QuyTu9868/dao-autopilot" target="_blank" rel="noreferrer">
+            Source code
+          </a>{' '}
+          <span aria-hidden="true">/</span> <a href="/safety.html">Wallet safety</a> <span aria-hidden="true">/</span>{' '}
+          <a href="/.well-known/security.txt">security.txt</a>
         </p>
       </footer>
     </>

@@ -160,11 +160,14 @@ async function checkReactiveFunds() {
 // CP14: endpoint /health cho nền tảng cloud; /drip cấp gas cho ví mới. Chỉ mở khi có biến PORT (nguồn 1).
 const status = { agent: wallet.address, model, startedAt: new Date().toISOString(), lastScanBlock: 0, lastScanAt: null, lastReview: null };
 const ALLOWED_ORIGINS = env("ALLOWED_ORIGINS", "https://dao-autopilot.vercel.app,http://localhost:5173,http://localhost:4173").split(",");
+// Mọi tên miền con *.vercel.app của app cũng được gọi (CORS chỉ quyết định trình duyệt có đọc được phản hồi;
+// chống lạm dụng nằm ở điều kiện trên chain và hạn mức trong drip.js).
+const isAllowed = (origin) => !!origin && (ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin));
 const drip = createDrip({ signer, provider, log });
 
 function send(res, code, body, origin) {
   const headers = { "content-type": "application/json" };
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+  if (isAllowed(origin)) {
     headers["access-control-allow-origin"] = origin;
     headers["vary"] = "origin";
   }
@@ -179,7 +182,7 @@ if (process.env.PORT) {
       const path = (req.url || "/").split("?")[0];
       if (req.method === "OPTIONS") {
         res.writeHead(204, {
-          "access-control-allow-origin": ALLOWED_ORIGINS.includes(origin) ? origin : "",
+          "access-control-allow-origin": isAllowed(origin) ? origin : "",
           "access-control-allow-methods": "POST, GET, OPTIONS",
           "access-control-allow-headers": "content-type",
           "access-control-max-age": "86400",

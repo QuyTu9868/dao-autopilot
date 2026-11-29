@@ -810,3 +810,16 @@ footer p {
   background: var(--ink);
   color: var(--land);
 }
+
+/* Testnet notice under the header */
+.testnet {
+  max-width: 1200px;
+  margin: 0 auto 8px;
+  padding: 0 24px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+footer p + p {
+  margin-top: 8px;
+}

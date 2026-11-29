@@ -1,0 +1,5 @@
+Contact: https://github.com/QuyTu9868/dao-autopilot/issues
+Expires: 2027-06-30T00:00:00.000Z
+Preferred-Languages: en, vi
+Canonical: https://dao-autopilot.vercel.app/.well-known/security.txt
+Policy: https://github.com/QuyTu9868/dao-autopilot/blob/main/submission/security.md

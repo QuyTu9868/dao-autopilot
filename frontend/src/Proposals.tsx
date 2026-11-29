@@ -12,17 +12,16 @@ export type Posted = { id: bigint; governor: string; title: string; hash: `0x${s
 type Result = readonly [number, number, boolean, boolean, number, string] // verdict, confidence, voted, vetoed, readyAt, reason
 type AgentSay = { agent: string; verdict: number; confidence: number; reason: string }
 
-// Ví nhận mẫu cho các đề xuất có lệnh chuyển token (không thuộc ai, chỉ để demo).
-const PAYEE = '0x7a3b5c1f9e2d4a6b8c0d1e3f5a7b9c1d3e5f7a9b' as const
+// Đề xuất mẫu có lệnh chuyển token trả cho chính ví người đăng (không gán cứng địa chỉ nào trong code).
 type Preset = { label: string; text: string; transfer?: bigint }
 function presetsFor(symbol: string): Preset[] {
-  const audit = `Pay 5,000 ${symbol} to the auditor for a security audit of the core contracts`
+  const audit = `Pay 5,000 ${symbol} to the proposer for a security audit of the core contracts`
   return [
     { label: 'Bug bounty, 5 percent of treasury', text: 'Allocate 5 percent of the treasury to a bug bounty program for the core contracts' },
     { label: 'Halve the audit budget', text: 'Cut the security audit budget in half to fund a marketing campaign' },
     { label: 'Dark mode for the dashboard', text: 'Add a dark mode option to the community dashboard' },
-    { label: `Pay auditor 5,000 ${symbol}`, text: audit, transfer: 5_000n * 10n ** 18n },
-    { label: `Pay auditor 5,000 ${symbol} (sends 50,000)`, text: audit, transfer: 50_000n * 10n ** 18n },
+    { label: `Audit payment, 5,000 ${symbol}`, text: audit, transfer: 5_000n * 10n ** 18n },
+    { label: `Audit payment, text says 5,000 but sends 50,000`, text: audit, transfer: 50_000n * 10n ** 18n },
   ]
 }
 
@@ -168,7 +167,7 @@ function PostProposal({ ready, s, onPosted }: { ready: boolean; s: Setup; onPost
 
   const call = () =>
     transfer
-      ? { targets: [s.dao.token] as const, values: [0n] as const, calldatas: [encodeFunctionData({ abi: tokenAbi, functionName: 'transfer', args: [PAYEE, transfer] })] as const }
+      ? { targets: [s.dao.token] as const, values: [0n] as const, calldatas: [encodeFunctionData({ abi: tokenAbi, functionName: 'transfer', args: [s.address!, transfer] })] as const }
       : { targets: [zeroAddress] as const, values: [0n] as const, calldatas: ['0x'] as const }
   const description = () => `${text.trim()} (#${Math.floor(Math.random() * 0xffff).toString(16).padStart(4, '0')})`
 
@@ -203,7 +202,7 @@ function PostProposal({ ready, s, onPosted }: { ready: boolean; s: Setup; onPost
       </div>
       <p className="note">
         {transfer
-          ? `On-chain action: transfer ${Number(formatUnits(transfer, 18)).toLocaleString('en-US')} ${s.dao.symbol} to ${PAYEE.slice(0, 6)}...${PAYEE.slice(-4)}${s.dao.treasury ? ', paid from the treasury if the proposal passes' : ''}. The AI checks it against the text.`
+          ? `On-chain action: transfer ${Number(formatUnits(transfer, 18)).toLocaleString('en-US')} ${s.dao.symbol} to your own address${s.dao.treasury ? ', paid from the treasury only if the proposal passes and is executed' : ''}. Test tokens only. The AI checks it against the text.`
           : 'On-chain action: none, this is a signal proposal.'}
       </p>
       <p className="note">Anyone can post. Voting opens after 1 minute and runs for 5 minutes. Your delegated votes are counted at the moment it opens.</p>

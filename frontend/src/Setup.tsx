@@ -139,11 +139,11 @@ function GasStep({ s }: { s: Setup }) {
   return (
     <>
       <p className="note">
-        {s.ethLoaded ? 'This wallet has no Base Sepolia ETH to pay for gas.' : 'Checking your balance.'} New test wallets can get 0.002 ETH from us, enough for the whole demo.
+        {s.ethLoaded ? 'This wallet has no Base Sepolia ETH to pay for gas.' : 'Checking your balance.'} New wallets can request 0.002 testnet ETH (Base Sepolia, no real value), enough for the whole demo.
       </p>
       <div className="action">
         <button type="button" className="capsule" onClick={ask} disabled={state.kind === 'asking' || state.kind === 'sent'}>
-          {state.kind === 'asking' ? 'Sending test ETH' : state.kind === 'sent' ? 'Test ETH sent' : 'Get free test gas'}
+          {state.kind === 'asking' ? 'Requesting testnet ETH' : state.kind === 'sent' ? 'Testnet ETH sent' : 'Request testnet ETH'}
         </button>
         <p className={`txline ${state.kind === 'error' ? 'failed' : ''}`} role="status" aria-live="polite">
           {state.kind === 'asking' && 'Asking the DAO Autopilot service. This can take up to a minute if it was asleep.'}

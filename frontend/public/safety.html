@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallet safety, DAO Autopilot</title>
+    <meta name="description" content="Every wallet request DAO Autopilot can make, what it does, and what it never does." />
+    <style>
+      :root { --water: #f5f1e4; --paper: #fffdf6; --land: #8ed462; --ink: #2c2e2a; --muted: #55584e; --blue: #2ba0ff; }
+      body { margin: 0; background: var(--water); color: var(--ink); font: 500 1rem/1.55 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+      h1 { font-size: 2.1rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 500; }
+      h2 { font-size: 1.25rem; margin: 32px 0 10px; font-weight: 500; }
+      p, li { max-width: 68ch; }
+      .never { background: var(--land); border-radius: 28px 56px 28px 40px; padding: 18px 24px; }
+      .never ul { margin: 6px 0 0; padding-left: 20px; }
+      table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 20px; overflow: hidden; font-size: 0.9375rem; }
+      th, td { text-align: left; padding: 10px 14px; vertical-align: top; border-bottom: 1px solid #e4dfcb; }
+      th { font-weight: 500; color: var(--muted); }
+      code { font-size: 0.85em; overflow-wrap: anywhere; }
+      a { color: var(--ink); text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+      .muted { color: var(--muted); font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">Back to DAO Autopilot</a></p>
+      <h1>Every wallet request, explained</h1>
+      <p>
+        DAO Autopilot is an open-source hackathon project (Reactive Network Omni Buildathon). It runs only on test networks
+        (Base Sepolia and Reactive Lasna). Test tokens have no value. Source code:
+        <a href="https://github.com/QuyTu9868/dao-autopilot">github.com/QuyTu9868/dao-autopilot</a>.
+      </p>
+
+      <div class="never">
+        <strong>It never</strong>
+        <ul>
+          <li>asks you to approve a token or sign a permit;</li>
+          <li>asks for a seed phrase or private key;</li>
+          <li>moves tokens out of your wallet. The only value you send is the 0.0005 test ETH voter fee.</li>
+        </ul>
+      </div>
+
+      <h2>Transactions you may sign</h2>
+      <table>
+        <tr><th>Button</th><th>Contract and function</th><th>What it does</th></tr>
+        <tr><td>Switch to Base Sepolia</td><td>wallet network switch</td><td>Moves your wallet to the Base Sepolia testnet.</td></tr>
+        <tr><td>Mint 1,000 DAOT / TDAO</td><td>GovToken <code>mint(amount)</code><br /><code>0x20C623ae1dA4C32d096443097A6d523c1B2caf60</code> (DAOT), <code>0x18e5eb53461F67ec2df67eD4cA5f60a55a86db90</code> (TDAO)</td><td>Mints free test voting tokens to you, capped at 1,000 per wallet.</td></tr>
+        <tr><td>Create my voter</td><td>VoterHub <code>createVoter(governor)</code>, value 0.0005 test ETH<br /><code>0x3AD291e582CfCEa430795cad7e2cFFb413856609</code></td><td>Deploys your own voter contract. You are its owner. The fee pays its Reactive callbacks.</td></tr>
+        <tr><td>Delegate to my voter</td><td>GovToken <code>delegate(yourVoter)</code></td><td>Gives your voter your voting power. Your tokens stay in your wallet.</td></tr>
+        <tr><td>Save policy / settings</td><td>Your voter <code>setPolicy</code>, <code>setMinConfidence</code>, <code>setVetoWindow</code></td><td>Stores your plain-language policy and limits on your own voter.</td></tr>
+        <tr><td>Post proposal</td><td>Governor <code>propose(...)</code><br /><code>0x57A847aDB9ea784678F7582CBf54252952eF9eFe</code> (Demo), <code>0x3ACdDD1F5e156F68b29b469DB08673ef38F797a9</code> (Treasury)</td><td>Posts a test proposal. Example proposals may include a token transfer from the DAO to your own address; it only runs if the DAO votes it through and executes it, never from your wallet.</td></tr>
+        <tr><td>Veto this vote</td><td>Your voter <code>veto(proposalId)</code></td><td>Stops your voter from casting a vote it was about to cast.</td></tr>
+      </table>
+
+      <h2>Requests that are not transactions</h2>
+      <p>
+        <strong>Request testnet ETH</strong> sends your address to the project's AI service, which may send you 0.002 Base Sepolia ETH
+        if your wallet is brand new. Nothing is signed.
+      </p>
+      <p class="muted">
+        All contracts are verified on Sourcify. If your wallet shows a warning on this site, it is a false positive from a new domain;
+        you can check every address above on <a href="https://sepolia.basescan.org">sepolia.basescan.org</a>.
+        Security contact: <a href="/.well-known/security.txt">security.txt</a>.
+      </p>
+    </main>
+  </body>
+</html>
