@@ -50,7 +50,7 @@ You need a browser wallet such as MetaMask with a little Base Sepolia ETH (about
 2. Follow the green route, one signature per step: **Mint 1,000 DAOT**, **Create my voter** (0.0005 ETH fee), **Delegate to my voter**, then **Use an example** policy and **Save policy**. Optionally set a veto window.
 3. Post the example **"Audit payment, text says 5,000 but sends 50,000"**. Voting opens after 1 minute; about a minute later both AI sources flag the mismatch and your voter votes Against. Post **"Audit payment, 5,000 DAOT"** to see a For verdict you can **veto**. Example transfers pay the proposer's own address and only run if the DAO executes them.
 
-If MetaMask warns that the site is flagged, that is a false positive on a new domain (a review was requested). The app never asks for token approvals; every wallet request is listed on the [safety page](https://dao-autopilot.vercel.app/safety.html).
+If MetaMask warns that the site is flagged, we believe that is a false positive. The app never asks for token approvals; every wallet request is listed on the [safety page](https://dao-autopilot.vercel.app/safety.html).
 
 Every stop on a proposal's trail (Posted, Relayed, Verdict, Vote) links to its transaction. Delegate **before** posting: votes are counted when a proposal opens. The AI service runs 24/7 on Render; if it was idle, the first request can take up to a minute.
 
@@ -89,7 +89,7 @@ Reactive Lasna (chain 5318007):
 |---|---|
 | DaoReactive | `0x0b2D1490Ea0E9A566eCcd61e8BaeAb81559c0f60` |
 
-Registered AI sources: `0x8D41Be50E8aDC8892ca03A9CE3d0998AE6eB9637` (Gemini 3.1 Flash-Lite) and `0x3F7766680d69e0523307eC4F815B86071ac5B68d` (Gemini 3.5 Flash-Lite), threshold 2. If a source's model is overloaded (429 or 5xx), it retries with growing delays for about 90 seconds, then falls back to `gemini-flash-lite-latest`, and retries voters it could not judge in later rounds while voting is open. The log records which model was used.
+Registered AI sources: `0x8D41Be50E8aDC8892ca03A9CE3d0998AE6eB9637` (Gemini 3.1 Flash-Lite) and `0x3F7766680d69e0523307eC4F815B86071ac5B68d` (Gemini 3.5 Flash-Lite), threshold 2. If a source's model is overloaded (429 or 5xx), it retries with growing delays, then falls back to `gemini-flash-lite-latest` (at once when the quota is used up, and for the next 15 minutes). It also retries voters it could not judge in later rounds while voting is open. The log records which model was used.
 
 ## Trust assumptions and limits
 
