@@ -77,7 +77,13 @@ async function callModel({ apiKey, model, body, delays }) {
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(30_000),
       });
-      if (res.status === 429 || res.status >= 500) throw new Error(`Gemini ${model} HTTP ${res.status}`);
+      if (res.status === 429) {
+        const text = await res.text().catch(() => "");
+        // Hết hạn mức (quota) thì thử lại vô ích: báo ngay để chuyển sang model dự phòng.
+        if (/quota|RESOURCE_EXHAUSTED/i.test(text)) throw Object.assign(new Error(`Gemini ${model} HTTP 429 quota`), { fatal: true });
+        throw new Error(`Gemini ${model} HTTP 429`);
+      }
+      if (res.status >= 500) throw new Error(`Gemini ${model} HTTP ${res.status}`);
       if (!res.ok) throw Object.assign(new Error(`Gemini ${model} HTTP ${res.status}`), { fatal: true });
       const data = await res.json();
       const parsed = parseVerdict(data?.candidates?.[0]?.content?.parts?.[0]?.text);
@@ -92,6 +98,13 @@ async function callModel({ apiKey, model, body, delays }) {
   throw lastErr;
 }
 
+// Cầu dao: model chính đã hỏng thì bỏ qua nó một lúc, dùng thẳng model dự phòng.
+const downUntil = new Map();
+export const BREAKER_MS = 15 * 60 * 1000;
+export function resetBreaker() {
+  downUntil.clear();
+}
+
 export async function judge({ apiKey, model, fallbackModel, policy, description, actions = "", delays = RETRY_DELAYS_MS }) {
   const body = {
     contents: [{ parts: [{ text: buildPrompt(policy, description, actions) }] }],
@@ -101,10 +114,16 @@ export async function judge({ apiKey, model, fallbackModel, policy, description,
       responseSchema: RESPONSE_SCHEMA,
     },
   };
+  const hasFallback = fallbackModel && fallbackModel !== model;
+  if (hasFallback && (downUntil.get(model) ?? 0) > Date.now()) {
+    const r = await callModel({ apiKey, model: fallbackModel, body, delays: delays.slice(0, 3) });
+    return { ...r, model: fallbackModel, fallbackFrom: model, primaryError: "primary model skipped for a while after failing" };
+  }
   try {
     return { ...(await callModel({ apiKey, model, body, delays })), model };
   } catch (err) {
-    if (!fallbackModel || fallbackModel === model) throw err;
+    if (!hasFallback) throw err;
+    downUntil.set(model, Date.now() + BREAKER_MS);
     const r = await callModel({ apiKey, model: fallbackModel, body, delays: delays.slice(0, 3) });
     return { ...r, model: fallbackModel, fallbackFrom: model, primaryError: err.message };
   }

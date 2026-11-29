@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { judge } from "../src/judge.js";
+import { judge, resetBreaker } from "../src/judge.js";
+import { beforeEach } from "node:test";
+beforeEach(() => resetBreaker());
 
 const ok = (verdict) => ({
   ok: true,
   status: 200,
   json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ claimed: "", actual: "", verdict, confidence: 90, reason: "r" }) }] } }] }),
 });
-const fail = (status) => ({ ok: false, status, json: async () => ({}) });
+const fail = (status, body = "") => ({ ok: false, status, json: async () => ({}), text: async () => body });
 
 function mockFetch(responses) {
   const calls = [];
@@ -47,4 +49,20 @@ test("lỗi không tạm thời (400) thì không thử lại model chính", asy
 test("không có dự phòng thì ném lỗi, không bịa phán quyết", async () => {
   mockFetch([fail(503), fail(503), fail(503), fail(503)]);
   await assert.rejects(judge({ ...base, model: "main" }), /HTTP 503/);
+});
+
+test("hết hạn mức (429 quota) thì chuyển ngay sang dự phòng, không thử lại", async () => {
+  const calls = mockFetch([fail(429, '{"error":{"status":"RESOURCE_EXHAUSTED","message":"You exceeded your current quota"}}'), ok("for")]);
+  const r = await judge({ ...base, model: "main", fallbackModel: "backup" });
+  assert.equal(r.model, "backup");
+  assert.deepEqual(calls, ["main", "backup"]);
+});
+
+test("cầu dao: model chính hỏng thì lần sau dùng thẳng dự phòng", async () => {
+  mockFetch([fail(400), ok("for")]);
+  await judge({ ...base, model: "main", fallbackModel: "backup" });
+  const calls = mockFetch([ok("against")]);
+  const r = await judge({ ...base, model: "main", fallbackModel: "backup" });
+  assert.equal(r.model, "backup");
+  assert.deepEqual(calls, ["backup"]);
 });
